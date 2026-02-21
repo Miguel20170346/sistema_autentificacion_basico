@@ -1,51 +1,51 @@
 <?php
 session_start();
-
-$usuario_valido = "admin";
-$password_valido = "1234";
-$error = "";
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $usuario = $_POST["usuario"];
-    $password = $_POST["password"];
-
-    if ($usuario === $usuario_valido && $password === $password_valido) {
-        $_SESSION["usuario"] = $usuario;
-        header("Location: dashboard.php");
-        exit();
-    } else {
-        $error = "Credenciales incorrectas";
-    }
+if (isset($_SESSION['usuario'])) {
+    header("Location: dashboard.php");
+    exit();
 }
 ?>
-
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Login</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login con Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-dark d-flex justify-content-center align-items-center vh-100">
+<body class="bg-light">
 
-<div class="card p-4 shadow" style="width: 350px;">
-    <h3 class="text-center mb-3">Iniciar Sesión</h3>
+<div class="container">
+    <div class="row justify-content-center align-items-center vh-100">
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4">Iniciar Sesión</h3>
+                    
+                    <?php if(isset($_GET['error'])): ?>
+                        <div class="alert alert-danger p-2 text-center" role="alert">
+                            Datos incorrectos
+                        </div>
+                    <?php endif; ?>
 
-    <?php if ($error): ?>
-        <div class="alert alert-danger"><?php echo $error; ?></div>
-    <?php endif; ?>
-
-    <form method="POST">
-        <div class="mb-3">
-            <input type="text" name="usuario" class="form-control" placeholder="Usuario" required>
+                    <form id="loginForm" action="login.php" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Usuario</label>
+                            <input type="text" name="user" class="form-control" placeholder="admin" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" name="pass" class="form-control" placeholder="12345" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                    </form>
+                </div>
+            </div>
         </div>
-
-        <div class="mb-3">
-            <input type="password" name="password" class="form-control" placeholder="Contraseña" required>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-100">Entrar</button>
-    </form>
+    </div>
 </div>
 
+<script src="script.js"></script>
 </body>
 </html>

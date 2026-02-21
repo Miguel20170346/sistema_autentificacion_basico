@@ -1,0 +1,14 @@
+/* Estilos extra para complementar Bootstrap */
+.option-card {
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.option-card:hover {
+    transform: translateY(-5px);
+    border-color: #0d6efd;
+}
+
+body {
+    background: #f8f9fa;
+}
